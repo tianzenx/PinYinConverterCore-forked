@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net45;netstandard2.0</TargetFrameworks>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <RootNamespace>Microsoft.International.Converters.PinYinConverter</RootNamespace>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <Authors>netcorepal</Authors>
@@ -11,7 +11,7 @@
     <RepositoryType>git</RepositoryType>
     <PackageReleaseNotes>Change TargetFrameworks to net45、netstandard2.0</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/netcorepal/PinYinConverterCore</PackageProjectUrl>
-    <Version>1.0.2</Version>
+    <Version>1.0.3</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
