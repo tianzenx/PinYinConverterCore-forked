@@ -30,7 +30,7 @@ namespace Microsoft.International.Converters.PinYinConverter
 
         private short pinyinCount;
 
-        private PinyinUnit[] pinyinUnitList = new PinyinUnit[8];
+        private PinyinUnit[] _pinyinInfoList = new PinyinUnit[8];
         
         private string[] pinyinList = new string[8];
 
@@ -65,7 +65,9 @@ namespace Microsoft.International.Converters.PinYinConverter
         /// </summary>
         public ReadOnlyCollection<string> Pinyins => pinyins;
 
-        public PinyinUnit[] PinyinUnits => pinyinUnitList;
+        public PinyinUnit[] PinyinInfos => _pinyinInfoList;
+        
+        public void SetPinyinInfos(PinyinUnit[] pinyinInfoList) => _pinyinInfoList = pinyinInfoList;
         
         /// <summary>
         /// 获取这个汉字字符。
@@ -172,7 +174,7 @@ namespace Microsoft.International.Converters.PinYinConverter
             {
                 PinyinUnit pinYinUnitByIndex = ChineseChar.pinyinDictionary.GetPinYinUnitByIndex((int) charUnit.PinyinIndexList[i]);
                 this.pinyinList[i] = pinYinUnitByIndex.Pinyin;
-                this.pinyinUnitList[i] = pinYinUnitByIndex;
+                this._pinyinInfoList[i] = pinYinUnitByIndex;
                 // this.pinyinNonToneList[i] = pinYinUnitByIndex.PinyinNonTone;
                 // this.pinyinNonToneLowerList[i] = pinYinUnitByIndex.PinyinNonToneLower;
                 // this.pinyinAcronymChars[i] = pinYinUnitByIndex.PinyinAcronymChar;

@@ -1,21 +1,23 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Text;
 
 namespace Microsoft.International.Converters.PinYinConverter
 {
+    [DebuggerDisplay("Pinyin = {Pinyin}")]
     public class PinyinUnit
     {
         static readonly char[] TrimChars = new char[1];
 
         public readonly string Pinyin;
-        public readonly string PinyinNonTone;
-        public readonly string PinyinNonToneLower;
+        public readonly string Full;
+        public readonly string FullLower;
 
-        public readonly char PinyinAcronymChar;
-        public readonly char PinyinAcronymCharLower;
-        public readonly string PinyinAcronymString;
-        public readonly string PinyinAcronymStringLower;
+        public readonly char AcronymChar;
+        public readonly char AcronymCharLower;
+        public readonly string AcronymString;
+        public readonly string AcronymStringLower;
 
         public PinyinUnit(string pinyin1)
         {
@@ -24,12 +26,12 @@ namespace Microsoft.International.Converters.PinYinConverter
             var acronymChar = pinyin[0];
             var acronymCharLower = Char.ToLowerInvariant(acronymChar);
             Pinyin = pinyin;
-            PinyinNonTone = pinyinNonTone;
-            PinyinNonToneLower = string.Intern(pinyinNonTone.ToLowerInvariant());
-            PinyinAcronymChar = acronymChar;
-            PinyinAcronymCharLower = acronymCharLower;
-            PinyinAcronymString = string.Intern(acronymChar.ToString());
-            PinyinAcronymStringLower = string.Intern(acronymCharLower.ToString());
+            Full = pinyinNonTone;
+            FullLower = string.Intern(pinyinNonTone.ToLowerInvariant());
+            AcronymChar = acronymChar;
+            AcronymCharLower = acronymCharLower;
+            AcronymString = string.Intern(acronymChar.ToString());
+            AcronymStringLower = string.Intern(acronymCharLower.ToString());
         }
 
         internal static PinyinUnit Deserialize(BinaryReader binaryReader)
