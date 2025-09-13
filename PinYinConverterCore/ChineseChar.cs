@@ -8,7 +8,7 @@ using System.Resources;
 namespace Microsoft.International.Converters.PinYinConverter
 {
     /// <summary>
-    /// ·â×°ÁË¼òÌåÖĞÎÄµÄ¶ÁÒôºÍ±Ê»­µÈ»ù±¾ĞÅÏ¢¡£
+    /// å°è£…äº†ç®€ä½“ä¸­æ–‡çš„è¯»éŸ³å’Œç¬”ç”»ç­‰åŸºæœ¬ä¿¡æ¯ã€‚
     /// </summary>
     public class ChineseChar
     {
@@ -37,7 +37,7 @@ namespace Microsoft.International.Converters.PinYinConverter
         readonly ReadOnlyCollection<string> pinyins;
 
         /// <summary>
-        /// »ñÈ¡Õâ¸ö×Ö·ûµÄÆ´Òô¸öÊı¡£
+        /// è·å–è¿™ä¸ªå­—ç¬¦çš„æ‹¼éŸ³ä¸ªæ•°ã€‚
         /// </summary>
         public short PinyinCount
         {
@@ -45,7 +45,7 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// »ñÈ¡Õâ¸ö×Ö·ûµÄ±Ê»­Êı¡£
+        /// è·å–è¿™ä¸ªå­—ç¬¦çš„ç¬”ç”»æ•°ã€‚
         /// </summary>
         public short StrokeNumber
         {
@@ -53,7 +53,7 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// »ñÈ¡Õâ¸ö×Ö·ûÊÇ·ñÊÇ¶àÒô×Ö¡£
+        /// è·å–è¿™ä¸ªå­—ç¬¦æ˜¯å¦æ˜¯å¤šéŸ³å­—ã€‚
         /// </summary>
         public bool IsPolyphone
         {
@@ -61,7 +61,7 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// »ñÈ¡Õâ¸ö×Ö·ûµÄÆ´Òô¡£¸Ã¼¯ºÏ³¤¶È²»ÄÜ±íÊ¾Êµ¼ÊÆ´Òô¸öÊı£¬Êµ¼ÊÆ´Òô¸öÊıÇëÊ¹ÓÃPinyinCount×Ö¶Î
+        /// è·å–è¿™ä¸ªå­—ç¬¦çš„æ‹¼éŸ³ã€‚è¯¥é›†åˆé•¿åº¦ä¸èƒ½è¡¨ç¤ºå®é™…æ‹¼éŸ³ä¸ªæ•°ï¼Œå®é™…æ‹¼éŸ³ä¸ªæ•°è¯·ä½¿ç”¨PinyinCountå­—æ®µ
         /// </summary>
         public ReadOnlyCollection<string> Pinyins => pinyins;
 
@@ -70,7 +70,7 @@ namespace Microsoft.International.Converters.PinYinConverter
         public void SetPinyinInfos(PinyinUnit[] pinyinInfoList) => _pinyinInfoList = pinyinInfoList;
         
         /// <summary>
-        /// »ñÈ¡Õâ¸öºº×Ö×Ö·û¡£
+        /// è·å–è¿™ä¸ªæ±‰å­—å­—ç¬¦ã€‚
         /// </summary>
         public char ChineseCharacter
         {
@@ -138,9 +138,9 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// ChineseCharÀàµÄ¹¹Ôìº¯Êı¡£
+        /// ChineseCharç±»çš„æ„é€ å‡½æ•°ã€‚
         /// </summary>
-        /// <param name="ch">Ö¸¶¨µÄºº×Ö×Ö·û¡£</param>
+        /// <param name="ch">æŒ‡å®šçš„æ±‰å­—å­—ç¬¦ã€‚</param>
         public ChineseChar(char ch) : this(ch, charDictionary.GetCharUnit(ch) ?? throw new NotSupportedException(AssemblyResource.CHARACTER_NOT_SUPPORTED))
         {
         }
@@ -199,10 +199,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// Ê¶±ğ×Ö·ûÊÇ·ñÓĞÖ¸¶¨µÄ¶ÁÒô¡£
+        /// è¯†åˆ«å­—ç¬¦æ˜¯å¦æœ‰æŒ‡å®šçš„è¯»éŸ³ã€‚
         /// </summary>
-        /// <param name="pinyin">Ö¸¶¨µÄĞèÒª±»Ê¶±ğµÄÆ´Òô</param>
-        /// <returns>Èç¹ûÖ¸¶¨µÄÆ´Òô×Ö·û´®ÔÚÊµÀı×Ö·ûµÄÆ´Òô¼¯ºÏÖĞÔò·µ»Øture£¬·ñÔò·µ»Øfalse¡£ </returns>
+        /// <param name="pinyin">æŒ‡å®šçš„éœ€è¦è¢«è¯†åˆ«çš„æ‹¼éŸ³</param>
+        /// <returns>å¦‚æœæŒ‡å®šçš„æ‹¼éŸ³å­—ç¬¦ä¸²åœ¨å®ä¾‹å­—ç¬¦çš„æ‹¼éŸ³é›†åˆä¸­åˆ™è¿”å›tureï¼Œå¦åˆ™è¿”å›falseã€‚ </returns>
         public bool HasSound(string pinyin)
         {
             if (pinyin == null)
@@ -222,21 +222,21 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// Ê¶±ğ¸ø³öµÄ×Ö·ûÊÇ·ñÊÇÊµÀı×Ö·ûµÄÍ¬Òô×Ö¡£ 
+        /// è¯†åˆ«ç»™å‡ºçš„å­—ç¬¦æ˜¯å¦æ˜¯å®ä¾‹å­—ç¬¦çš„åŒéŸ³å­—ã€‚ 
         /// </summary>
-        /// <param name="ch">Ö¸³öĞèÒªÊ¶±ğµÄ×Ö·û¡£</param>
-        /// <returns>Èç¹û¸ø³öµÄÊµÀı×Ö·ûÊÇÍ¬Òô×ÖÔò·µ»Øture£¬·ñÔò·µ»Øfalse¡£</returns>
+        /// <param name="ch">æŒ‡å‡ºéœ€è¦è¯†åˆ«çš„å­—ç¬¦ã€‚</param>
+        /// <returns>å¦‚æœç»™å‡ºçš„å®ä¾‹å­—ç¬¦æ˜¯åŒéŸ³å­—åˆ™è¿”å›tureï¼Œå¦åˆ™è¿”å›falseã€‚</returns>
         public bool IsHomophone(char ch)
         {
             return ChineseChar.IsHomophone(this.chineseCharacter, ch);
         }
 
         /// <summary>
-        /// Ê¶±ğ¸ø³öµÄÁ½¸ö×Ö·ûÊÇ·ñÊÇÍ¬Òô×Ö¡£
+        /// è¯†åˆ«ç»™å‡ºçš„ä¸¤ä¸ªå­—ç¬¦æ˜¯å¦æ˜¯åŒéŸ³å­—ã€‚
         /// </summary>
-        /// <param name="ch1">Ö¸³öµÚÒ»¸ö×Ö·û</param>
-        /// <param name="ch2">Ö¸³öµÚ¶ş¸ö×Ö·û</param>
-        /// <returns>Èç¹û¸ø³öµÄ×Ö·ûÊÇÍ¬Òô×Ö·µ»Øture£¬·ñÔò·µ»Øfalse¡£</returns>
+        /// <param name="ch1">æŒ‡å‡ºç¬¬ä¸€ä¸ªå­—ç¬¦</param>
+        /// <param name="ch2">æŒ‡å‡ºç¬¬äºŒä¸ªå­—ç¬¦</param>
+        /// <returns>å¦‚æœç»™å‡ºçš„å­—ç¬¦æ˜¯åŒéŸ³å­—è¿”å›tureï¼Œå¦åˆ™è¿”å›falseã€‚</returns>
         public static bool IsHomophone(char ch1, char ch2)
         {
             CharUnit charUnit = ChineseChar.charDictionary.GetCharUnit(ch1);
@@ -245,10 +245,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// ½«¸ø³öµÄ×Ö·ûºÍÊµÀı×Ö·ûµÄ±Ê»­Êı½øĞĞ±È½Ï¡£
+        /// å°†ç»™å‡ºçš„å­—ç¬¦å’Œå®ä¾‹å­—ç¬¦çš„ç¬”ç”»æ•°è¿›è¡Œæ¯”è¾ƒã€‚
         /// </summary>
-        /// <param name="ch">ÏÔÊ¾¸ø³öµÄ×Ö·û</param>
-        /// <returns>ËµÃ÷±È½Ï²Ù×÷µÄ½á¹û¡£ Èç¹û¸ø³ö×Ö·ûºÍÊµÀı×Ö·ûµÄ±Ê»­ÊıÏàÍ¬£¬·µ»ØÖµÎª 0¡£ Èç¹ûÊµÀı×Ö·û±È¸ø³ö×Ö·ûµÄ±Ê»­¶à£¬·µ»ØÖµÎª> 0¡£ Èç¹ûÊµÀı×Ö·û±È¸ø³ö×Ö·ûµÄ±Ê»­ÉÙ£¬·µ»ØÖµÎª &lt; 0¡£ </returns>
+        /// <param name="ch">æ˜¾ç¤ºç»™å‡ºçš„å­—ç¬¦</param>
+        /// <returns>è¯´æ˜æ¯”è¾ƒæ“ä½œçš„ç»“æœã€‚ å¦‚æœç»™å‡ºå­—ç¬¦å’Œå®ä¾‹å­—ç¬¦çš„ç¬”ç”»æ•°ç›¸åŒï¼Œè¿”å›å€¼ä¸º 0ã€‚ å¦‚æœå®ä¾‹å­—ç¬¦æ¯”ç»™å‡ºå­—ç¬¦çš„ç¬”ç”»å¤šï¼Œè¿”å›å€¼ä¸º> 0ã€‚ å¦‚æœå®ä¾‹å­—ç¬¦æ¯”ç»™å‡ºå­—ç¬¦çš„ç¬”ç”»å°‘ï¼Œè¿”å›å€¼ä¸º &lt; 0ã€‚ </returns>
         public int CompareStrokeNumber(char ch)
         {
             CharUnit charUnit = ChineseChar.charDictionary.GetCharUnit(ch);
@@ -256,10 +256,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// »ñÈ¡¸ø¶¨Æ´ÒôµÄËùÓĞÍ¬Òô×Ö¡£
+        /// è·å–ç»™å®šæ‹¼éŸ³çš„æ‰€æœ‰åŒéŸ³å­—ã€‚
         /// </summary>
-        /// <param name="pinyin">Ö¸³ö¶ÁÒô¡£</param>
-        /// <returns>·µ»Ø¾ßÓĞÏàÍ¬µÄÖ¸¶¨Æ´ÒôµÄ×Ö·û´®ÁĞ±í¡£ Èç¹ûÆ´Òô²»ÊÇÓĞĞ§ÖµÔò·µ»Ø¿Õ¡£ </returns>
+        /// <param name="pinyin">æŒ‡å‡ºè¯»éŸ³ã€‚</param>
+        /// <returns>è¿”å›å…·æœ‰ç›¸åŒçš„æŒ‡å®šæ‹¼éŸ³çš„å­—ç¬¦ä¸²åˆ—è¡¨ã€‚ å¦‚æœæ‹¼éŸ³ä¸æ˜¯æœ‰æ•ˆå€¼åˆ™è¿”å›ç©ºã€‚ </returns>
         public static char[] GetChars(string pinyin)
         {
             if (pinyin == null)
@@ -277,10 +277,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// Ê¶±ğ¸ø³öµÄÆ´ÒôÊÇ·ñÊÇÒ»¸öÓĞĞ§µÄÆ´Òô×Ö·û´®¡£
+        /// è¯†åˆ«ç»™å‡ºçš„æ‹¼éŸ³æ˜¯å¦æ˜¯ä¸€ä¸ªæœ‰æ•ˆçš„æ‹¼éŸ³å­—ç¬¦ä¸²ã€‚
         /// </summary>
-        /// <param name="pinyin">Ö¸³öĞèÒªÊ¶±ğµÄ×Ö·û´®¡£</param>
-        /// <returns>Èç¹ûÖ¸¶¨µÄ×Ö·û´®ÊÇÒ»¸öÓĞĞ§µÄÆ´Òô×Ö·û´®Ôò·µ»Øture£¬·ñÔò·µ»Øfalse¡£</returns>
+        /// <param name="pinyin">æŒ‡å‡ºéœ€è¦è¯†åˆ«çš„å­—ç¬¦ä¸²ã€‚</param>
+        /// <returns>å¦‚æœæŒ‡å®šçš„å­—ç¬¦ä¸²æ˜¯ä¸€ä¸ªæœ‰æ•ˆçš„æ‹¼éŸ³å­—ç¬¦ä¸²åˆ™è¿”å›tureï¼Œå¦åˆ™è¿”å›falseã€‚</returns>
         public static bool IsValidPinyin(string pinyin)
         {
             if (pinyin == null)
@@ -292,10 +292,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// Ê¶±ğ¸ø³öµÄ×Ö·û´®ÊÇ·ñÊÇÒ»¸öÓĞĞ§µÄºº×Ö×Ö·û¡£
+        /// è¯†åˆ«ç»™å‡ºçš„å­—ç¬¦ä¸²æ˜¯å¦æ˜¯ä¸€ä¸ªæœ‰æ•ˆçš„æ±‰å­—å­—ç¬¦ã€‚
         /// </summary>
-        /// <param name="ch">Ö¸³öĞèÒªÊ¶±ğµÄ×Ö·û¡£</param>
-        /// <returns>Èç¹ûÖ¸¶¨µÄ×Ö·ûÊÇÒ»¸öÓĞĞ§µÄºº×Ö×Ö·ûÔò·µ»Øture£¬·ñÔò·µ»Øfalse¡£</returns>
+        /// <param name="ch">æŒ‡å‡ºéœ€è¦è¯†åˆ«çš„å­—ç¬¦ã€‚</param>
+        /// <returns>å¦‚æœæŒ‡å®šçš„å­—ç¬¦æ˜¯ä¸€ä¸ªæœ‰æ•ˆçš„æ±‰å­—å­—ç¬¦åˆ™è¿”å›tureï¼Œå¦åˆ™è¿”å›falseã€‚</returns>
         public static bool IsValidChar(char ch)
         {
             CharUnit charUnit = ChineseChar.charDictionary.GetCharUnit(ch);
@@ -303,10 +303,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// Ê¶±ğ¸ø³öµÄ±Ê»­ÊıÊÇ·ñÊÇÒ»¸öÓĞĞ§µÄ±Ê»­Êı¡£
+        /// è¯†åˆ«ç»™å‡ºçš„ç¬”ç”»æ•°æ˜¯å¦æ˜¯ä¸€ä¸ªæœ‰æ•ˆçš„ç¬”ç”»æ•°ã€‚
         /// </summary>
-        /// <param name="strokeNumber">Ö¸³öĞèÒªÊ¶±ğµÄ±Ê»­Êı¡£</param>
-        /// <returns>Èç¹ûÖ¸¶¨µÄ±Ê»­ÊıÊÇÒ»¸öÓĞĞ§µÄ±Ê»­ÊıÔò·µ»Øture£¬·ñÔò·µ»Øfalse¡£</returns>
+        /// <param name="strokeNumber">æŒ‡å‡ºéœ€è¦è¯†åˆ«çš„ç¬”ç”»æ•°ã€‚</param>
+        /// <returns>å¦‚æœæŒ‡å®šçš„ç¬”ç”»æ•°æ˜¯ä¸€ä¸ªæœ‰æ•ˆçš„ç¬”ç”»æ•°åˆ™è¿”å›tureï¼Œå¦åˆ™è¿”å›falseã€‚</returns>
         public static bool IsValidStrokeNumber(short strokeNumber)
         {
             if (strokeNumber < 0 || strokeNumber > 48)
@@ -319,10 +319,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// ¼ìË÷¾ßÓĞÖ¸¶¨Æ´ÒôµÄ×Ö·ûÊı¡£
+        /// æ£€ç´¢å…·æœ‰æŒ‡å®šæ‹¼éŸ³çš„å­—ç¬¦æ•°ã€‚
         /// </summary>
-        /// <param name="pinyin">ÏÔÊ¾ĞèÒª±»Ê¶±ğµÄÆ´Òô×Ö·û´®¡£</param>
-        /// <returns>·µ»Ø¾ßÓĞÖ¸¶¨Æ´ÒôµÄ×Ö·ûÊı¡£ Èç¹ûÆ´Òô²»ÊÇÓĞĞ§ÖµÔò·µ»Ø-1¡£</returns>
+        /// <param name="pinyin">æ˜¾ç¤ºéœ€è¦è¢«è¯†åˆ«çš„æ‹¼éŸ³å­—ç¬¦ä¸²ã€‚</param>
+        /// <returns>è¿”å›å…·æœ‰æŒ‡å®šæ‹¼éŸ³çš„å­—ç¬¦æ•°ã€‚ å¦‚æœæ‹¼éŸ³ä¸æ˜¯æœ‰æ•ˆå€¼åˆ™è¿”å›-1ã€‚</returns>
         public static short GetHomophoneCount(string pinyin)
         {
             if (pinyin == null)
@@ -339,10 +339,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// ¼ìË÷Ö¸¶¨×Ö·ûµÄ±Ê»­Êı¡£ 
+        /// æ£€ç´¢æŒ‡å®šå­—ç¬¦çš„ç¬”ç”»æ•°ã€‚ 
         /// </summary>
-        /// <param name="ch">Ö¸³öĞèÒªÊ¶±ğµÄ×Ö·û¡£</param>
-        /// <returns>·µ»ØÖ¸¶¨×Ö·ûµÄ±Ê»­Êı¡£ Èç¹û×Ö·û²»ÊÇÓĞĞ§ÖµÔò·µ»Ø-1¡£ </returns>
+        /// <param name="ch">æŒ‡å‡ºéœ€è¦è¯†åˆ«çš„å­—ç¬¦ã€‚</param>
+        /// <returns>è¿”å›æŒ‡å®šå­—ç¬¦çš„ç¬”ç”»æ•°ã€‚ å¦‚æœå­—ç¬¦ä¸æ˜¯æœ‰æ•ˆå€¼åˆ™è¿”å›-1ã€‚ </returns>
         public static short GetStrokeNumber(char ch)
         {
             if (!ChineseChar.IsValidChar(ch))
@@ -355,10 +355,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// ¼ìË÷¾ßÓĞÖ¸¶¨±Ê»­ÊıµÄËùÓĞ×Ö·û´®¡£
+        /// æ£€ç´¢å…·æœ‰æŒ‡å®šç¬”ç”»æ•°çš„æ‰€æœ‰å­—ç¬¦ä¸²ã€‚
         /// </summary>
-        /// <param name="strokeNumber">Ö¸³öĞèÒª±»Ê¶±ğµÄ±Ê»­Êı¡£</param>
-        /// <returns>·µ»Ø¾ßÓĞÖ¸¶¨±Ê»­ÊıµÄ×Ö·ûÁĞ±í¡£ Èç¹û±Ê»­ÊıÊÇÎŞĞ§Öµ·µ»Ø¿Õ¡£</returns>
+        /// <param name="strokeNumber">æŒ‡å‡ºéœ€è¦è¢«è¯†åˆ«çš„ç¬”ç”»æ•°ã€‚</param>
+        /// <returns>è¿”å›å…·æœ‰æŒ‡å®šç¬”ç”»æ•°çš„å­—ç¬¦åˆ—è¡¨ã€‚ å¦‚æœç¬”ç”»æ•°æ˜¯æ— æ•ˆå€¼è¿”å›ç©ºã€‚</returns>
         public static char[] GetChars(short strokeNumber)
         {
             if (!ChineseChar.IsValidStrokeNumber(strokeNumber))
@@ -371,10 +371,10 @@ namespace Microsoft.International.Converters.PinYinConverter
         }
 
         /// <summary>
-        /// ¼ìË÷¾ßÓĞÖ¸¶¨±Ê»­ÊıµÄ×Ö·û¸öÊı¡£
+        /// æ£€ç´¢å…·æœ‰æŒ‡å®šç¬”ç”»æ•°çš„å­—ç¬¦ä¸ªæ•°ã€‚
         /// </summary>
-        /// <param name="strokeNumber">ÏÔÊ¾ĞèÒª±»Ê¶±ğµÄ±Ê»­Êı¡£</param>
-        /// <returns>·µ»Ø¾ßÓĞÖ¸¶¨±Ê»­ÊıµÄ×Ö·ûÊı¡£ Èç¹û±Ê»­ÊıÊÇÎŞĞ§Öµ·µ»Ø-1¡£</returns>
+        /// <param name="strokeNumber">æ˜¾ç¤ºéœ€è¦è¢«è¯†åˆ«çš„ç¬”ç”»æ•°ã€‚</param>
+        /// <returns>è¿”å›å…·æœ‰æŒ‡å®šç¬”ç”»æ•°çš„å­—ç¬¦æ•°ã€‚ å¦‚æœç¬”ç”»æ•°æ˜¯æ— æ•ˆå€¼è¿”å›-1ã€‚</returns>
         public static short GetCharCount(short strokeNumber)
         {
             if (!ChineseChar.IsValidStrokeNumber(strokeNumber))
